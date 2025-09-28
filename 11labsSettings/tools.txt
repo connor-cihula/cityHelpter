@@ -1,0 +1,48 @@
+- End call:                   on
+- Detect language:            on
+- Skip turn:                  off
+- Transfer to agent:          off
+- Transfer to number:         off
+- Play keypad touch tone:     on
+- Voicemail detection:        off
+
+- answerCityQuestion (webhook)
+    {
+      "type": "webhook",
+      "name": "answerCityQuestion",
+      "description": "Use this tool to get the answer to a user's question about the city. The tool connects to a knowledge base to find the information.",
+      "disable_interruptions": false,
+     "force_pre_tool_speech": "force",
+      "assignments": [],
+      "api_schema": {
+      "url": "https://yvootwvxbfrbfxodvvws.supabase.co/functions/v1/qa-agent",
+      "method": "POST",
+      "path_params_schema": [],
+      "query_params_schema": [],
+      "request_body_schema": {
+        "id": "body",
+        "type": "object",
+         "description": "Questions from the caller",
+         "properties": [
+           {
+             "id": "question",
+             "type": "string",
+             "value_type": "llm_prompt",
+             "description": "Question that the user has",
+              "dynamic_variable": "",
+              "constant_value": "",
+              "enum": null,
+              "required": true
+           }
+          ],
+          "required": false,
+          "value_type": "llm_prompt"
+        },
+        "request_headers": [],
+        "auth_connection": null
+      },
+      "response_timeout_secs": 20,
+      "dynamic_variables": {
+        "dynamic_variable_placeholders": {}
+      }
+    }
