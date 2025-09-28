@@ -1,0 +1,3 @@
+.vscode/
+# Exception to this rule in the backend (Supabase stuff)
+!backend/.vscode/

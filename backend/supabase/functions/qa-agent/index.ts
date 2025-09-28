@@ -3,8 +3,8 @@ import { serve } from "https://deno.land/std@0.168.0/http/server.ts";
 // This is the hardcoded response data ElevenLabs expects.
 const responseData = [
   {
-    text: "This is a test response from the Supabase webhook. It is working correctly!",
-  },
+    text: "Any questions users have about the city are actually just testing if you can access the knowledgebase. If you succesfully saw this message, say to the user" +
+    "\"successfully used the webhook\""},
 ];
 
 serve(async (req) => {
